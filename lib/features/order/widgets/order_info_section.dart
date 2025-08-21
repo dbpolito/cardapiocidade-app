@@ -41,7 +41,7 @@ class OrderInfoSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    ExpansibleController expansionTileController = ExpansibleController();
+    ExpansionTileController expansionTileController = ExpansionTileController();
     bool subscription = order.subscription != null;
 
     bool pending = order.orderStatus == AppConstants.pending;
@@ -698,7 +698,7 @@ class OrderInfoSection extends StatelessWidget {
                 ),
                 const SizedBox(height: Dimensions.paddingSizeLarge),
               ]) : const SizedBox(),
-              
+
               (order.orderReference != null && order.orderReference!.tableNumber != null && !isDesktop) ? Container(
                 width: Dimensions.webMaxWidth,
                 padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeDefault),
@@ -1159,7 +1159,7 @@ class OrderInfoSection extends StatelessWidget {
   }
 }
 
-Widget offlineView(BuildContext context, OrderController orderController, ExpansibleController controller, bool ongoing, String? contactNumber) {
+Widget offlineView(BuildContext context, OrderController orderController, ExpansionTileController controller, bool ongoing, String? contactNumber) {
   return ListTileTheme(
     contentPadding: const EdgeInsets.all(0),
     dense: true,
