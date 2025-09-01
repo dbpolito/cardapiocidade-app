@@ -1,11 +1,11 @@
 {
-    "name": "StackFood",
-    "short_name": "StackFood",
+    "name": "Cardápio Cidade",
+    "short_name": "Cardápio Cidade",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#EF7822",
     "theme_color": "#EF7822",
-    "description": "A multi-restaurant e-commerce web app.",
+    "description": "Cardápio Cidade - O seu cardápio digital.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
