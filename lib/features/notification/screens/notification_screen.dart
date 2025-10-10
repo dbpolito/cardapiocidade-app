@@ -199,7 +199,8 @@ class _NotificationScreenState extends State<NotificationScreen> {
                                   ),
                                   const SizedBox(width: Dimensions.paddingSizeSmall),
 
-                                  notificationController.notificationList![index].data!.type == 'push_notification' ? ClipRRect(
+                                  (notificationController.notificationList![index].data!.type == 'push_notification') && notificationController.notificationList![index].imageFullUrl != null
+                                      && notificationController.notificationList![index].imageFullUrl!.isNotEmpty ? ClipRRect(
                                     borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                                     child: CustomImageWidget(
                                       placeholder: Images.placeholderPng,
@@ -207,7 +208,6 @@ class _NotificationScreenState extends State<NotificationScreen> {
                                       height: 45, width: 75, fit: BoxFit.cover,
                                     ),
                                   ) : const SizedBox.shrink(),
-
                                 ]),
 
                               ])),

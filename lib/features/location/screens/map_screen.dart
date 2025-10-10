@@ -205,7 +205,7 @@ class MapScreenState extends State<MapScreen> {
             markerId: const MarkerId('id--1'),
             visible: true,
             draggable: false,
-            zIndex: 2,
+            zIndexInt: 2,
             flat: true,
             anchor: const Offset(0.5, 0.5),
             position: LatLng(
@@ -268,7 +268,7 @@ class MapScreenState extends State<MapScreen> {
         markerId: const MarkerId('id--2'),
         visible: true,
         draggable: false,
-        zIndex: 2,
+        zIndexInt: 2,
         flat: true,
         anchor: const Offset(0.5, 0.5),
         position: LatLng(

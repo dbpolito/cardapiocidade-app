@@ -1293,5 +1293,7 @@
   "login_in": "Iniciar sesión",
   "sorry_something_went_wrong": "Lo sentimos, algo salió mal",
   "please_try_again_after_some_time_or_contact_with_our_support_team": "Por favor, intenta de nuevo más tarde o contacta con nuestro equipo de soporte.",
-  "regular": "Regular"
+  "regular": "Regular",
+  "no_payment_method_has_been_selected_kindly_select_a_payment_method": "No se ha seleccionado ningún método de pago. Por favor, seleccione un método de pago.",
+  "search_by_category": "Buscar por categoría"
 }

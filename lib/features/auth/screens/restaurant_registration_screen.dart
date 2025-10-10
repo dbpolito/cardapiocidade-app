@@ -300,13 +300,14 @@ class _RestaurantRegistrationScreenState extends State<RestaurantRegistrationScr
                                                 child: InkWell(
                                                   onTap: () => restaurantRegController.pickImage(true, false),
                                                   child: DottedBorder(
-                                                    color: Theme.of(context).primaryColor,
-                                                    strokeWidth: 1,
-                                                    strokeCap: StrokeCap.butt,
-                                                    dashPattern: const [5, 5],
-                                                    padding: const EdgeInsets.all(0),
-                                                    borderType: BorderType.RRect,
-                                                    radius: const Radius.circular(Dimensions.radiusDefault),
+                                                    options: RoundedRectDottedBorderOptions(
+                                                      color: Theme.of(context).primaryColor,
+                                                      strokeWidth: 1,
+                                                      strokeCap: StrokeCap.butt,
+                                                      dashPattern: const [5, 5],
+                                                      padding: const EdgeInsets.all(0),
+                                                      radius: const Radius.circular(Dimensions.radiusDefault),
+                                                    ),
                                                     child: Center(
                                                       child: Visibility(
                                                         visible: restaurantRegController.pickedLogo != null,
@@ -379,13 +380,14 @@ class _RestaurantRegistrationScreenState extends State<RestaurantRegistrationScr
                                                 child: InkWell(
                                                   onTap: () => restaurantRegController.pickImage(false, false),
                                                   child: DottedBorder(
-                                                    color: Theme.of(context).primaryColor,
-                                                    strokeWidth: 1,
-                                                    strokeCap: StrokeCap.butt,
-                                                    dashPattern: const [5, 5],
-                                                    padding: const EdgeInsets.all(0),
-                                                    borderType: BorderType.RRect,
-                                                    radius: const Radius.circular(Dimensions.radiusDefault),
+                                                    options: RoundedRectDottedBorderOptions(
+                                                      color: Theme.of(context).primaryColor,
+                                                      strokeWidth: 1,
+                                                      strokeCap: StrokeCap.butt,
+                                                      dashPattern: const [5, 5],
+                                                      padding: const EdgeInsets.all(0),
+                                                      radius: const Radius.circular(Dimensions.radiusDefault),
+                                                    ),
                                                     child: Center(
                                                       child: Visibility(
                                                         visible: restaurantRegController.pickedCover != null,
@@ -562,11 +564,12 @@ class _RestaurantRegistrationScreenState extends State<RestaurantRegistrationScr
                                       child: Padding(
                                         padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraLarge),
                                         child: DottedBorder(
-                                          borderType: BorderType.RRect,
-                                          radius: const Radius.circular(Dimensions.radiusDefault),
-                                          dashPattern: const [8, 4],
-                                          strokeWidth: 1,
-                                          color: Get.isDarkMode ? Colors.white.withValues(alpha: 0.2) : const Color(0xFFE5E5E5),
+                                          options: RoundedRectDottedBorderOptions(
+                                            radius: const Radius.circular(Dimensions.radiusDefault),
+                                            dashPattern: const [8, 4],
+                                            strokeWidth: 1,
+                                            color: Get.isDarkMode ? Colors.white.withValues(alpha: 0.2) : const Color(0xFFE5E5E5),
+                                          ),
                                           child: Container(
                                             height: 120,
                                             width: double.infinity,
@@ -599,11 +602,12 @@ class _RestaurantRegistrationScreenState extends State<RestaurantRegistrationScr
                                     ) : Padding(
                                       padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraLarge),
                                       child: DottedBorder(
-                                        borderType: BorderType.RRect,
-                                        radius: const Radius.circular(Dimensions.radiusDefault),
-                                        dashPattern: const [8, 4],
-                                        strokeWidth: 1,
-                                        color: const Color(0xFFE5E5E5),
+                                        options: RoundedRectDottedBorderOptions(
+                                          radius: const Radius.circular(Dimensions.radiusDefault),
+                                          dashPattern: const [8, 4],
+                                          strokeWidth: 1,
+                                          color: const Color(0xFFE5E5E5),
+                                        ),
                                         child: SizedBox(
                                           width: double.infinity,
                                           child: Stack(
@@ -1141,13 +1145,14 @@ class _RestaurantRegistrationScreenState extends State<RestaurantRegistrationScr
                           child: InkWell(
                             onTap: () => restaurantRegistrationController.pickImage(true, false),
                             child: DottedBorder(
-                              color: Theme.of(context).primaryColor,
-                              strokeWidth: 1,
-                              strokeCap: StrokeCap.butt,
-                              dashPattern: const [5, 5],
-                              padding: const EdgeInsets.all(0),
-                              borderType: BorderType.RRect,
-                              radius: const Radius.circular(Dimensions.radiusDefault),
+                              options: RoundedRectDottedBorderOptions(
+                                color: Theme.of(context).primaryColor,
+                                strokeWidth: 1,
+                                strokeCap: StrokeCap.butt,
+                                dashPattern: const [5, 5],
+                                padding: const EdgeInsets.all(0),
+                                radius: const Radius.circular(Dimensions.radiusDefault),
+                              ),
                               child: Center(
                                 child: Visibility(
                                   visible: restaurantRegistrationController.pickedLogo != null,
@@ -1197,13 +1202,14 @@ class _RestaurantRegistrationScreenState extends State<RestaurantRegistrationScr
                           child: InkWell(
                             onTap: () => restaurantRegistrationController.pickImage(false, false),
                             child: DottedBorder(
-                              color: Theme.of(context).primaryColor,
-                              strokeWidth: 1,
-                              strokeCap: StrokeCap.butt,
-                              dashPattern: const [5, 5],
-                              padding: const EdgeInsets.all(0),
-                              borderType: BorderType.RRect,
-                              radius: const Radius.circular(Dimensions.radiusDefault),
+                              options: RoundedRectDottedBorderOptions(
+                                color: Theme.of(context).primaryColor,
+                                strokeWidth: 1,
+                                strokeCap: StrokeCap.butt,
+                                dashPattern: const [5, 5],
+                                padding: const EdgeInsets.all(0),
+                                radius: const Radius.circular(Dimensions.radiusDefault),
+                              ),
                               child: Center(
                                 child: Visibility(
                                   visible: restaurantRegistrationController.pickedCover != null,
@@ -1326,11 +1332,12 @@ class _RestaurantRegistrationScreenState extends State<RestaurantRegistrationScr
                             restaurantRegistrationController.pickFiles();
                           },
                           child: DottedBorder(
-                            borderType: BorderType.RRect,
-                            radius: const Radius.circular(Dimensions.radiusDefault),
-                            dashPattern: const [8, 4],
-                            strokeWidth: 1,
-                            color: Get.isDarkMode ? Colors.white.withValues(alpha: 0.2) : const Color(0xFFE5E5E5),
+                            options: RoundedRectDottedBorderOptions(
+                              radius: const Radius.circular(Dimensions.radiusDefault),
+                              dashPattern: const [8, 4],
+                              strokeWidth: 1,
+                              color: Get.isDarkMode ? Colors.white.withValues(alpha: 0.2) : const Color(0xFFE5E5E5),
+                            ),
                             child: Container(
                               height: 120,
                               width: double.infinity,
@@ -1360,11 +1367,12 @@ class _RestaurantRegistrationScreenState extends State<RestaurantRegistrationScr
                             ),
                           ),
                         ) : DottedBorder(
-                          borderType: BorderType.RRect,
-                          radius: const Radius.circular(Dimensions.radiusDefault),
-                          dashPattern: const [8, 4],
-                          strokeWidth: 1,
-                          color: const Color(0xFFE5E5E5),
+                          options: RoundedRectDottedBorderOptions(
+                            radius: const Radius.circular(Dimensions.radiusDefault),
+                            dashPattern: const [8, 4],
+                            strokeWidth: 1,
+                            color: const Color(0xFFE5E5E5),
+                          ),
                           child: SizedBox(
                             height: 120,
                             width: double.infinity,

@@ -1,6 +1,7 @@
 import 'package:animated_flip_counter/animated_flip_counter.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
+import 'package:stackfood_multivendor/common/widgets/custom_bottom_sheet_widget.dart';
 import 'package:stackfood_multivendor/common/widgets/custom_favourite_widget.dart';
 import 'package:stackfood_multivendor/common/widgets/custom_snackbar_widget.dart';
 import 'package:stackfood_multivendor/common/widgets/custom_tool_tip.dart';
@@ -9,9 +10,11 @@ import 'package:stackfood_multivendor/common/widgets/discount_tag_without_image_
 import 'package:stackfood_multivendor/common/widgets/product_bottom_sheet_shimmer.dart';
 import 'package:stackfood_multivendor/common/widgets/quantity_button_widget.dart';
 import 'package:stackfood_multivendor/common/widgets/rating_bar_widget.dart';
+import 'package:stackfood_multivendor/common/widgets/readmore_widget.dart';
 import 'package:stackfood_multivendor/features/cart/controllers/cart_controller.dart';
 import 'package:stackfood_multivendor/features/checkout/controllers/checkout_controller.dart';
 import 'package:stackfood_multivendor/features/checkout/screens/checkout_screen.dart';
+import 'package:stackfood_multivendor/features/product/widgets/product_review_bottom_sheet.dart';
 import 'package:stackfood_multivendor/features/splash/controllers/splash_controller.dart';
 import 'package:stackfood_multivendor/features/checkout/domain/models/place_order_body_model.dart';
 import 'package:stackfood_multivendor/features/cart/domain/models/cart_model.dart';
@@ -179,7 +182,16 @@ class _ProductBottomSheetWidgetState extends State<ProductBottomSheetWidget> {
                                       ),
                                     ),
                                   ),
-                                  RatingBarWidget(rating: product!.avgRating, size: 15, ratingCount: product!.ratingCount),
+
+                                  InkWell(
+                                    onTap: (widget.isCampaign || (product?.reviewCount == 0)) ? null : () {
+                                      Get.back();
+                                      ResponsiveHelper.isMobile(context) ? showCustomBottomSheet(child: ProductReviewBottomSheet(product: product!), isDismissible: false, enableDrag: false) : Get.dialog(
+                                        Dialog(child: ProductReviewBottomSheet(product: product!)),
+                                      );
+                                    },
+                                    child: RatingBarWidget(rating: product!.avgRating, size: 15, ratingCount: widget.isCampaign ? product!.ratingCount : null, reviewCount: widget.isCampaign ? null : (product?.reviewCount ?? 0)),
+                                  ),
                                   const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                                   Wrap(children: [
@@ -190,7 +202,7 @@ class _ProductBottomSheetWidgetState extends State<ProductBottomSheetWidget> {
                                     const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
                                     (product!.imageFullUrl != null && product!.imageFullUrl!.isNotEmpty)? const SizedBox.shrink()
-                                        : DiscountTagWithoutImageWidget(discount: discount, discountType: discountType),
+                                      : DiscountTagWithoutImageWidget(discount: discount, discountType: discountType),
 
                                     Text(
                                       PriceConverter.convertPrice(priceWithDiscountForView),
@@ -199,12 +211,12 @@ class _ProductBottomSheetWidgetState extends State<ProductBottomSheetWidget> {
                                     ),
 
                                     (!widget.isCampaign && product!.stockType != 'unlimited' && product!.itemStock! <= 0)
-                                        ? Text(' (${'out_of_stock'.tr})', style: robotoRegular.copyWith(color: Theme.of(context).colorScheme.error))
-                                        : const SizedBox(),
+                                      ? Text(' (${'out_of_stock'.tr})', style: robotoRegular.copyWith(color: Theme.of(context).colorScheme.error))
+                                      : const SizedBox(),
 
                                     (!widget.isCampaign && product!.stockType != 'unlimited' && productController.quantity != 1 && productController.quantity! >= product!.itemStock!)
-                                        ? Text(' (${'only'.tr} ${product!.itemStock!} ${'item_available'.tr})', style: robotoRegular.copyWith(color: Colors.blue, fontSize: Dimensions.fontSizeSmall))
-                                        : const SizedBox(),
+                                      ? Text(' (${'only'.tr} ${product!.itemStock!} ${'item_available'.tr})', style: robotoRegular.copyWith(color: Colors.blue, fontSize: Dimensions.fontSizeSmall))
+                                      : const SizedBox(),
 
                                   ]),
 
@@ -254,9 +266,9 @@ class _ProductBottomSheetWidgetState extends State<ProductBottomSheetWidget> {
                                   (Get.find<SplashController>().configModel!.toggleVegNonVeg!) ? Container(
                                     padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall, horizontal: Dimensions.paddingSizeSmall),
                                     decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(Dimensions.radiusExtraLarge),
-                                        color: Theme.of(context).cardColor,
-                                        boxShadow: [BoxShadow(color: Colors.grey.withValues(alpha: 0.2), blurRadius: 10, spreadRadius: 1)],
+                                      borderRadius: BorderRadius.circular(Dimensions.radiusExtraLarge),
+                                      color: Theme.of(context).cardColor,
+                                      boxShadow: [BoxShadow(color: Colors.grey.withValues(alpha: 0.2), blurRadius: 10, spreadRadius: 1)],
                                     ),
                                     child: Row(children: [
                                       Image.asset(product!.veg == 1 ? Images.vegLogo : Images.nonVegLogo, height: 20, width: 20),
@@ -269,7 +281,17 @@ class _ProductBottomSheetWidgetState extends State<ProductBottomSheetWidget> {
                                 ]),
                                 const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-                                Text(product!.description ?? '', style: robotoRegular.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color?.withValues(alpha: 0.8)), textAlign: TextAlign.justify),
+                                ReadMoreText(
+                                  product?.description ?? '',
+                                  style: robotoRegular.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color?.withValues(alpha: 0.8)),
+                                  trimMode: TrimMode.Line,
+                                  trimLines: 3,
+                                  colorClickableText: Colors.blue,
+                                  lessStyle: robotoRegular.copyWith(color: Colors.blue, decoration: TextDecoration.underline, decorationColor: Colors.blue),
+                                  trimCollapsedText: 'see_more'.tr,
+                                  trimExpandedText: ' ${'see_less'.tr}',
+                                  moreStyle: robotoRegular.copyWith(color: Colors.blue, decoration: TextDecoration.underline, decorationColor: Colors.blue),
+                                ),
                                 const SizedBox(height: Dimensions.paddingSizeLarge),
 
                               ],
@@ -419,17 +441,19 @@ class _ProductBottomSheetWidgetState extends State<ProductBottomSheetWidget> {
                                                       },
                                                       visualDensity: const VisualDensity(horizontal: -3, vertical: -3),
                                                       side: BorderSide(width: 2, color: Theme.of(context).disabledColor),
-                                                    ) : Radio(
-                                                      value: i,
+                                                    ) : RadioGroup(
                                                       groupValue: productController.selectedVariations[index].indexOf(true),
                                                       onChanged: (dynamic value) {
                                                         productController.setCartVariationIndex(index, i, product, product!.variations![index].multiSelect!);
                                                         productController.setExistInCartForBottomSheet(product!, productController.selectedVariations);
                                                       },
-                                                      activeColor: Theme.of(context).primaryColor,
-                                                      toggleable: false,
-                                                      visualDensity: const VisualDensity(horizontal: -3, vertical: -3),
-                                                      fillColor: WidgetStateColor.resolveWith((states) => productController.selectedVariations[index][i]! ? Theme.of(context).primaryColor : Theme.of(context).disabledColor),
+                                                      child: Radio(
+                                                        value: i,
+                                                        activeColor: Theme.of(context).primaryColor,
+                                                        toggleable: false,
+                                                        visualDensity: const VisualDensity(horizontal: -3, vertical: -3),
+                                                        fillColor: WidgetStateColor.resolveWith((states) => productController.selectedVariations[index][i]! ? Theme.of(context).primaryColor : Theme.of(context).disabledColor),
+                                                      ),
                                                     ),
 
                                                     Flexible(

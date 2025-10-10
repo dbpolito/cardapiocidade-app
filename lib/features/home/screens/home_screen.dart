@@ -59,7 +59,7 @@ class HomeScreen extends StatefulWidget {
 
   static Future<void> loadData(bool reload) async {
     Get.find<HomeController>().getBannerList(reload);
-    Get.find<CategoryController>().getCategoryList(reload);
+    Get.find<CategoryController>().getCategoryList(reload, search: '');
     Get.find<CuisineController>().getCuisineList();
     Get.find<AdvertisementController>().getAdvertisementList();
     Get.find<DineInController>().getDineInRestaurantList(1, reload);
@@ -174,7 +174,7 @@ class _HomeScreenState extends State<HomeScreen> {
             child: RefreshIndicator(
               onRefresh: () async {
                 await Get.find<HomeController>().getBannerList(true);
-                await Get.find<CategoryController>().getCategoryList(true);
+                await Get.find<CategoryController>().getCategoryList(true, search: '');
                 await Get.find<CuisineController>().getCuisineList();
                 Get.find<AdvertisementController>().getAdvertisementList();
                 await Get.find<RestaurantController>().getPopularRestaurantList(true, 'all', false);

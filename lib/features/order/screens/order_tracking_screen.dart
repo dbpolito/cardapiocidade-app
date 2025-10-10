@@ -52,10 +52,9 @@ class OrderTrackingScreenState extends State<OrderTrackingScreen> with WidgetsBi
     _timerTrackOrder();
   }
 
-  _timerTrackOrder(){
-    OrderModel track = Get.find<OrderController>().trackModel!;
-
-    if(track.orderStatus != 'delivered' && track.orderStatus != 'failed' && track.orderStatus != 'canceled') {
+  void _timerTrackOrder(){
+    if(Get.find<OrderController>().trackModel?.orderStatus != 'delivered' && Get.find<OrderController>().trackModel?.orderStatus != 'failed' && Get.find<OrderController>().trackModel?.orderStatus != 'canceled') {
+    //if(Get.find<OrderController>().trackModel?.orderStatus == 'picked_up') {
       Get.find<OrderController>().timerTrackOrder(widget.orderID.toString(), contactNumber: widget.contactNumber);
       _timer?.cancel();
       _timer = Timer.periodic(const Duration(seconds: 10), (timer) {
@@ -63,13 +62,13 @@ class OrderTrackingScreenState extends State<OrderTrackingScreen> with WidgetsBi
           Get.find<OrderController>().timerTrackOrder(widget.orderID.toString(), contactNumber: widget.contactNumber);
 
           updateMarker(
-            track.restaurant, track.deliveryMan,
-            track.orderType == 'take_away' ? Get.find<LocationController>().position.latitude == 0 ? track.deliveryAddress : AddressModel(
+            Get.find<OrderController>().trackModel?.restaurant, Get.find<OrderController>().trackModel?.deliveryMan,
+            Get.find<OrderController>().trackModel?.orderType == 'take_away' ? Get.find<LocationController>().position.latitude == 0 ? Get.find<OrderController>().trackModel?.deliveryAddress : AddressModel(
               latitude: Get.find<LocationController>().position.latitude.toString(),
               longitude: Get.find<LocationController>().position.longitude.toString(),
               address: Get.find<LocationController>().address,
-            ) : track.deliveryAddress,
-            track.orderType == 'take_away',
+            ) : Get.find<OrderController>().trackModel?.deliveryAddress,
+            Get.find<OrderController>().trackModel?.orderType == 'take_away',
           );
 
         } else {
@@ -259,7 +258,7 @@ class OrderTrackingScreenState extends State<OrderTrackingScreen> with WidgetsBi
           markerId: const MarkerId('current_location'),
           visible: true,
           draggable: false,
-          zIndex: 2,
+          zIndexInt: 2,
           flat: true,
           anchor: const Offset(0.5, 0.5),
           position: LatLng(
@@ -349,7 +348,7 @@ class OrderTrackingScreenState extends State<OrderTrackingScreen> with WidgetsBi
           markerId: const MarkerId('current_location'),
           visible: true,
           draggable: false,
-          zIndex: 2,
+          zIndexInt: 2,
           flat: true,
           anchor: const Offset(0.5, 0.5),
           position: LatLng(

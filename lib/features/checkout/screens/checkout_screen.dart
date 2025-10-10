@@ -66,7 +66,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
   final serviceFeeTooltipController = JustTheController();
   final deliveryFeeTooltipController = JustTheController();
 
-  final ExpansionTileController expansionTileController = ExpansionTileController();
+  final ExpansibleController expansionTileController = ExpansibleController();
 
   final TextEditingController guestContactPersonNameController = TextEditingController();
   final TextEditingController guestContactPersonNumberController = TextEditingController();
@@ -144,6 +144,10 @@ class CheckoutScreenState extends State<CheckoutScreen> {
     _isOfflinePaymentActive = Get.find<SplashController>().configModel!.offlinePaymentStatus!;
     _isWalletActive = Get.find<SplashController>().configModel!.customerWalletStatus == 1;
 
+    if(_isCashOnDeliveryActive ?? false){
+      checkoutController.setPaymentMethod(0, willUpdate: false);
+    }
+
     checkoutController.updateTips(
       checkoutController.getDmTipIndex().isNotEmpty ? int.parse(checkoutController.getDmTipIndex()) : 0, notify: false,
     );
@@ -174,7 +178,6 @@ class CheckoutScreenState extends State<CheckoutScreen> {
       guestEmailController.text = Get.find<ProfileController>().userInfoModel?.userInfo?.email ?? '';
     }
 
-
   }
 
   Future<void> _selectDineIn() async {
@@ -196,12 +199,12 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
   }
 
-  _animateDeliverySection() {
+  void _animateDeliverySection() {
     if(deliveryOptionScrollController.hasClients) {
       deliveryOptionScrollController.animateTo(
-        deliveryOptionScrollController.position.maxScrollExtent, // Scroll to the end
-        duration: Duration(milliseconds: 500), // Set the duration of the animation
-        curve: Curves.easeOut, // Set the curve for the animation
+        deliveryOptionScrollController.position.maxScrollExtent,
+        duration: Duration(milliseconds: 500),
+        curve: Curves.easeOut,
       );
     }
   }
@@ -361,7 +364,6 @@ class CheckoutScreenState extends State<CheckoutScreen> {
             deliveryCharge = PriceConverter.toFixed(deliveryCharge);
 
             double extraPackagingCharge = _calculateExtraPackagingCharge(checkoutController);
-            print('Extra Packaging Charge: $extraPackagingCharge');
 
             double total = _calculateTotal(subTotal, deliveryCharge, discount, couponDiscount, (checkoutController.taxIncluded == 1), checkoutController.orderTax!, showTips, checkoutController.tips, additionalCharge, extraPackagingCharge);
 

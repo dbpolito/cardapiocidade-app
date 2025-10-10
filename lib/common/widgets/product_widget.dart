@@ -194,16 +194,17 @@ class ProductWidget extends StatelessWidget {
                       SizedBox(height: !isRestaurant && product!.ratingCount! > 0 ? Dimensions.paddingSizeExtraSmall : 0),
 
                       isRestaurant ? Row(children: [
-                          Text(
-                            'start_from'.tr,
-                            style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).hintColor),
-                          ),
-                          const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
-                          Text(
-                            PriceConverter.convertPrice(restaurant!.minimumOrder!),
-                            style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, fontWeight: FontWeight.w700, color: Theme.of(context).textTheme.bodyLarge!.color),
-                          ),
+                        restaurant?.foods != null && restaurant!.foods!.isNotEmpty ? Text(
+                          'start_from'.tr,
+                          style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).hintColor),
+                        ) : const SizedBox(),
+                        const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+
+                        restaurant?.foods != null && restaurant!.foods!.isNotEmpty ? Text(
+                          PriceConverter.convertPrice(restaurant?.priceStartFrom ?? 0),
+                          style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, fontWeight: FontWeight.w700, color: Theme.of(context).textTheme.bodyLarge!.color),
+                        ) : const SizedBox(),
 
                       ]) : Wrap(children: [
 
@@ -255,16 +256,14 @@ class ProductWidget extends StatelessWidget {
                                 color: Theme.of(context).primaryColor.withValues(alpha: 0.1),
                                 borderRadius: BorderRadius.circular(50),
                               ),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Text(
-                                    '${restaurant!.foodsCount! > 11 ? '12 +' : restaurant!.foodsCount!} ',
-                                    style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor),
-                                  ),
-                                  Text('items'.tr, style: robotoRegular.copyWith(fontSize: 10, color: Theme.of(context).primaryColor)),
-                                ],
-                              ),
+                              child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                                Text(
+                                  '${restaurant!.foodsCount! > 11 ? '12 +' : '${restaurant!.foodsCount! - 4} +'} ',
+                                  style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor),
+                                ),
+
+                                Text('items'.tr, style: robotoRegular.copyWith(fontSize: 10, color: Theme.of(context).primaryColor)),
+                              ]),
                             ),
                           ) : const SizedBox(),
 
@@ -273,7 +272,8 @@ class ProductWidget extends StatelessWidget {
                             child: OverFlowContainerWidget(image: restaurant!.foods![3].imageFullUrl ?? ''),
                           ) : const SizedBox(),
                         ]),
-                      ) : const SizedBox() : const SizedBox(),
+                      ) : const SizedBox() : !isRestaurant ? SizedBox() : Text('no_food_available'.tr, style: robotoRegular.copyWith(
+                        fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
 
                     ]),
                   ),

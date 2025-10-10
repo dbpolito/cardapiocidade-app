@@ -99,13 +99,14 @@ class CouponCardWidget extends StatelessWidget {
                     child: Text('${'code_copied'.tr} !',style: robotoRegular.copyWith(color: Theme.of(context).cardColor)),
                   ),
                   child: DottedBorder(
-                    color: unavailable ? Theme.of(context).primaryColor.withValues(alpha: 0.5) : Theme.of(context).primaryColor,
-                    strokeWidth: 1,
-                    strokeCap: StrokeCap.butt,
-                    dashPattern: const [5, 5],
-                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeExtraSmall),
-                    borderType: BorderType.RRect,
-                    radius: const Radius.circular(50),
+                    options: RoundedRectDottedBorderOptions(
+                      color: unavailable ? Theme.of(context).primaryColor.withValues(alpha: 0.5) : Theme.of(context).primaryColor,
+                      strokeWidth: 1,
+                      strokeCap: StrokeCap.butt,
+                      dashPattern: const [5, 5],
+                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeExtraSmall),
+                      radius: const Radius.circular(50),
+                    ),
                     child: Row(mainAxisSize: MainAxisSize.min, children: [
 
                       Text(

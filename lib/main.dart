@@ -23,7 +23,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
-import 'package:meta_seo/meta_seo.dart';
 import 'package:url_strategy/url_strategy.dart';
 import 'helper/get_di.dart' as di;
 
@@ -55,7 +54,6 @@ Future<void> main() async {
       messagingSenderId: '491987943015',
       projectId: 'stackmart-500c7',
     ));
-    MetaSEO().config();
   }else if(GetPlatform.isAndroid) {
     await Firebase.initializeApp(
       options: const FirebaseOptions(

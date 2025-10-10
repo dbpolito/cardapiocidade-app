@@ -1291,5 +1291,7 @@
   "login_in": "Fazer Login",
   "sorry_something_went_wrong": "Desculpe, algo deu errado",
   "please_try_again_after_some_time_or_contact_with_our_support_team": "Por favor, tente novamente depois de algum tempo ou entre em contato com nossa equipe de suporte.",
-  "regular": "Regular"
+  "regular": "Regular",
+  "no_payment_method_has_been_selected_kindly_select_a_payment_method" : "Nenhum método de pagamento foi selecionado, por favor selecione um método de pagamento.",
+  "search_by_category" : "Pesquisar por categoria"
 }

@@ -121,10 +121,8 @@ class CheckoutController extends GetxController implements GetxService {
   int get paymentMethodIndex => _paymentMethodIndex;
 
   List<TextEditingController> informationControllerList = [];
-  // List<TextEditingController> get informationControllerList => _informationControllerList;
 
   List<FocusNode> informationFocusList = [];
-  // List<FocusNode> get informationFocusList => _informationFocusList;
 
   List<TimeSlotModel>? _timeSlots;
   List<TimeSlotModel>? get timeSlots => _timeSlots;

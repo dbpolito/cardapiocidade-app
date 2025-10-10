@@ -341,7 +341,7 @@ class _MapViewScreenState extends State<MapViewScreen> {
     );
   }
 
-  _animateMarker(Restaurant restaurant, int index) async {
+  Future<void> _animateMarker(Restaurant restaurant, int index) async {
     Get.find<RestaurantController>().setNearestRestaurantIndex(index);
 
     LatLng latLng = LatLng(
@@ -373,7 +373,7 @@ class _MapViewScreenState extends State<MapViewScreen> {
         markerId: const MarkerId('id--1'),
         visible: true,
         draggable: false,
-        zIndex: 2,
+        zIndexInt: 2,
         flat: true,
         anchor: const Offset(0.5, 0.5),
         position: LatLng(
@@ -399,7 +399,7 @@ class _MapViewScreenState extends State<MapViewScreen> {
           markerId: const MarkerId('id--2'),
           visible: true,
           draggable: false,
-          zIndex: 2,
+          zIndexInt: 2,
           flat: true,
           anchor: const Offset(0.5, 0.5),
           position: LatLng(
@@ -420,7 +420,7 @@ class _MapViewScreenState extends State<MapViewScreen> {
           markerId: MarkerId('id-$index0'),
           visible: true,
           draggable: false,
-          zIndex: 2,
+          zIndexInt: 2,
           flat: true,
           anchor: const Offset(0.5, 0.5),
           position: latLng,

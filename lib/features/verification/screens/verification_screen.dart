@@ -55,7 +55,7 @@ class VerificationScreenState extends State<VerificationScreen> {
     super.initState();
 
     Get.find<VerificationController>().updateVerificationCode('', canUpdate: false);
-    if(widget.number != null) {
+    if(widget.number != null && widget.number!.isNotEmpty) {
       _number = widget.number!.startsWith('+') ? widget.number : '+${widget.number!.substring(1, widget.number!.length)}';
     }
     _email = widget.email;

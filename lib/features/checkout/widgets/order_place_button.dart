@@ -3,7 +3,7 @@ import 'package:stackfood_multivendor/features/checkout/controllers/checkout_con
 import 'package:stackfood_multivendor/features/checkout/domain/models/place_order_body_model.dart';
 import 'package:stackfood_multivendor/features/checkout/domain/models/place_order_body_model.dart' as place_order_model;
 import 'package:stackfood_multivendor/features/checkout/domain/models/pricing_view_model.dart';
-import 'package:stackfood_multivendor/features/checkout/widgets/payment_method_bottom_sheet2.dart';
+import 'package:stackfood_multivendor/features/checkout/widgets/payment_method_bottom_sheet.dart';
 import 'package:stackfood_multivendor/features/coupon/controllers/coupon_controller.dart';
 import 'package:stackfood_multivendor/features/profile/controllers/profile_controller.dart';
 import 'package:stackfood_multivendor/features/splash/controllers/splash_controller.dart';
@@ -216,26 +216,18 @@ class OrderPlaceButton extends StatelessWidget {
       return true;
     } else if(checkoutController.paymentMethodIndex == -1) {
       if(ResponsiveHelper.isDesktop(context)){
-        Get.dialog(Dialog(backgroundColor: Colors.transparent, child: PaymentMethodBottomSheet2(
+        Get.dialog(Dialog(backgroundColor: Colors.transparent, child: PaymentMethodBottomSheet(
           isCashOnDeliveryActive: isCashOnDeliveryActive, isDigitalPaymentActive: isDigitalPaymentActive,
           isWalletActive: isWalletActive, totalPrice: total, isOfflinePaymentActive: isOfflinePaymentActive,
         )));
       }else{
         Get.bottomSheet(
-          PaymentMethodBottomSheet2(
+          PaymentMethodBottomSheet(
             isCashOnDeliveryActive: isCashOnDeliveryActive, isDigitalPaymentActive: isDigitalPaymentActive,
             isWalletActive: isWalletActive, totalPrice: total, isOfflinePaymentActive: isOfflinePaymentActive,
           ),
-          backgroundColor: Colors.transparent,
+          backgroundColor: Colors.transparent, isScrollControlled: true, useRootNavigator: true,
         );
-
-        /*showModalBottomSheet(
-          context: context, isScrollControlled: true, backgroundColor: Colors.transparent,
-          builder: (con) => PaymentMethodBottomSheet2(
-            isCashOnDeliveryActive: isCashOnDeliveryActive, isDigitalPaymentActive: isDigitalPaymentActive,
-            isWalletActive: isWalletActive, totalPrice: total, isOfflinePaymentActive: isOfflinePaymentActive,
-          ),
-        );*/
       }
       return true;
     }else if(orderAmount < checkoutController.restaurant!.minimumOrder!) {

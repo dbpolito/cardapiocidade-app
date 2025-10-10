@@ -85,15 +85,17 @@ class DeliveryOptionButton extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeSmall),
             child: Row(
               children: [
-                Radio(
-                  value: value,
+                RadioGroup(
                   groupValue: checkoutController.orderType,
-                  materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   onChanged: (String? value) {
                     checkoutController.setOrderType(value!);
                   },
-                  activeColor: Theme.of(context).primaryColor,
-                  visualDensity: const VisualDensity(horizontal: -3, vertical: -3),
+                  child: Radio(
+                    value: value,
+                    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    activeColor: Theme.of(context).primaryColor,
+                    visualDensity: const VisualDensity(horizontal: -3, vertical: -3),
+                  ),
                 ),
                 const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 

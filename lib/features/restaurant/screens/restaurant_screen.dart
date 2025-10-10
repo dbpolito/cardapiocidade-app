@@ -59,7 +59,7 @@ class _RestaurantScreenState extends State<RestaurantScreen> {
     }
     await Get.find<RestaurantController>().getRestaurantDetails(Restaurant(id: widget.restaurant!.id), slug: widget.slug);
     if(Get.find<CategoryController>().categoryList == null) {
-      Get.find<CategoryController>().getCategoryList(true);
+      Get.find<CategoryController>().getCategoryList(true, search: '');
     }
     Get.find<CouponController>().getRestaurantCouponList(restaurantId: widget.restaurant!.id ?? Get.find<RestaurantController>().restaurant!.id!);
     Get.find<RestaurantController>().getRestaurantRecommendedItemList(widget.restaurant!.id ?? Get.find<RestaurantController>().restaurant!.id!, false);
@@ -95,7 +95,6 @@ class _RestaurantScreenState extends State<RestaurantScreen> {
                   width: Dimensions.webMaxWidth,
                   color: Theme.of(context).cardColor,
                   child: Column(children: [
-                    // isDesktop ? const SizedBox() : RestaurantDescriptionView(restaurant: restaurant),
                     restaurant.discount != null ? Container(
                       width: context.width,
                       margin: const EdgeInsets.symmetric(

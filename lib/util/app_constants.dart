@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 
 class AppConstants {
   static const String appName = 'Cardápio Cidade';
-  static const double appVersion = 8.3; ///Flutter SDK: 3.32.7
+  static const double appVersion = 8.4; ///Flutter SDK: 3.35.2
 
   static const String fontFamily = 'Roboto';
   static const bool payInWevView = false;

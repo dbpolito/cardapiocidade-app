@@ -44,7 +44,7 @@ class HomeController extends GetxController implements GetxService {
     }
   }
 
-  _prepareBannerList(BannerModel? bannerModel){
+  void _prepareBannerList(BannerModel? bannerModel){
     if (bannerModel != null) {
       _bannerImageList = [];
       _bannerDataList = [];
@@ -90,7 +90,7 @@ class HomeController extends GetxController implements GetxService {
     }
   }
 
-  _prepareCashBackOfferList(List<CashBackModel>? cashBackOfferList){
+  void _prepareCashBackOfferList(List<CashBackModel>? cashBackOfferList){
     if(cashBackOfferList != null) {
       _cashBackOfferList = [];
       _cashBackOfferList!.addAll(cashBackOfferList);

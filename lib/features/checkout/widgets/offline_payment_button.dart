@@ -27,7 +27,7 @@ class OfflinePaymentButton extends StatelessWidget {
         decoration: BoxDecoration(
           color: isSelected ? Theme.of(context).primaryColor.withValues(alpha: 0.1) : Colors.transparent,
           borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-          border: Border.all(color: Theme.of(context).disabledColor, width: 0.2),
+          border: Border.all(color: Theme.of(context).disabledColor.withValues(alpha: 0.2)),
         ),
         padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeSmall),
         margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
@@ -40,7 +40,7 @@ class OfflinePaymentButton extends StatelessWidget {
                 Flexible(
                   child: Text(
                     'pay_offline'.tr,
-                    style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: disablePayment! ? Theme.of(context).disabledColor : Theme.of(context).textTheme.bodyLarge!.color),
+                    style: robotoSemiMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: disablePayment! ? Theme.of(context).disabledColor : Theme.of(context).textTheme.bodyLarge!.color),
                     overflow: TextOverflow.ellipsis, maxLines: 1,
                   ),
                 ),
@@ -92,11 +92,10 @@ class OfflinePaymentButton extends StatelessWidget {
             // Expanded(child: SizedBox()),
 
             Icon(
-              isSelected ? Icons.radio_button_checked : Icons.radio_button_off,
+              isSelected ? Icons.check_circle : Icons.circle_outlined,
               size: 24,
-              color: isSelected ? Theme.of(context).primaryColor : Theme.of(context).disabledColor,
+              color: isSelected ? Theme.of(context).primaryColor : Theme.of(context).disabledColor.withValues(alpha: 0.5),
             ),
-            // const SizedBox(width: Dimensions.paddingSizeSmall),
           ]),
           SizedBox(height: isSelected ? Dimensions.paddingSizeLarge : 0),
 
