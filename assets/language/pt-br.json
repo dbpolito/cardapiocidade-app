@@ -890,6 +890,8 @@
   "popular_in_this_restaurant": "Popular Neste Restaurante",
   "here_is_what_you_might_like_to_test": "Aqui está o que você pode gostar de testar",
   "restaurant_url_copied": "URL do restaurante copiado",
+  "unable_to_open_whatsapp": "Não foi possível abrir o WhatsApp",
+  "unable_to_open_link": "Não foi possível abrir o link",
   "find_nearby": "Encontrar próximo",
   "restaurant_near_from_you": "Restaurante perto de você",
   "are_you_hungry": "Você está com fome?",
@@ -1293,5 +1295,8 @@
   "please_try_again_after_some_time_or_contact_with_our_support_team": "Por favor, tente novamente depois de algum tempo ou entre em contato com nossa equipe de suporte.",
   "regular": "Regular",
   "no_payment_method_has_been_selected_kindly_select_a_payment_method" : "Nenhum método de pagamento foi selecionado, por favor selecione um método de pagamento.",
-  "search_by_category" : "Pesquisar por categoria"
+  "search_by_category" : "Pesquisar por categoria",
+  "links": "Links",
+  "unable_to_launch_whatsapp": "Não foi possível abrir o WhatsApp",
+  "unable_to_launch_link": "Não foi possível abrir o link"
 }

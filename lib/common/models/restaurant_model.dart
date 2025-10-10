@@ -97,6 +97,8 @@ class Restaurant {
   int? dineInBookingDuration;
   String? dineInBookingDurationTimeFormat;
   double? priceStartFrom;
+  String? whatsapp;
+  List<RestaurantLink>? links;
 
   Restaurant({
     this.id,
@@ -163,6 +165,8 @@ class Restaurant {
     this.dineInBookingDuration,
     this.dineInBookingDurationTimeFormat,
     this.priceStartFrom,
+    this.whatsapp,
+    this.links,
   });
 
   Restaurant.fromJson(Map<String, dynamic> json) {
@@ -254,6 +258,13 @@ class Restaurant {
     dineInBookingDuration = json['schedule_advance_dine_in_booking_duration'] ?? 0;
     dineInBookingDurationTimeFormat = json['schedule_advance_dine_in_booking_duration_time_format'];
     priceStartFrom = json['price_starts_from']?.toDouble();
+    whatsapp = json['whatsapp'];
+    if (json['links'] != null) {
+      links = <RestaurantLink>[];
+      json['links'].forEach((v) {
+        links!.add(RestaurantLink.fromJson(v));
+      });
+    }
   }
 
   Map<String, dynamic> toJson() {
@@ -326,6 +337,10 @@ class Restaurant {
     data['schedule_advance_dine_in_booking_duration'] = dineInBookingDuration;
     data['schedule_advance_dine_in_booking_duration_time_format'] = dineInBookingDurationTimeFormat;
     data['price_starts_from'] = priceStartFrom;
+    data['whatsapp'] = whatsapp;
+    if (links != null) {
+      data['links'] = links!.map((v) => v.toJson()).toList();
+    }
     return data;
   }
 }
@@ -733,6 +748,25 @@ class Cuisines {
     data['slug'] = slug;
     data['created_at'] = createdAt;
     data['updated_at'] = updatedAt;
+    return data;
+  }
+}
+
+class RestaurantLink {
+  String? url;
+  String? name;
+
+  RestaurantLink({this.url, this.name});
+
+  RestaurantLink.fromJson(Map<String, dynamic> json) {
+    url = json['url'];
+    name = json['name'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['url'] = url;
+    data['name'] = name;
     return data;
   }
 }

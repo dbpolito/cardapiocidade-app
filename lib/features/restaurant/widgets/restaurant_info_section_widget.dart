@@ -63,7 +63,7 @@ class RestaurantInfoSectionWidget extends StatelessWidget {
                     child: Align(
                       alignment: Alignment.bottomLeft,
                       child: Container(
-                        height: (hasCoupon ? 260 : 160) - (scrollingRate * 25),
+                        height: (hasCoupon ? 300 : 231) - (scrollingRate * 25),
                         decoration: BoxDecoration(
                           color: Theme.of(context).cardColor,
                           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
@@ -91,7 +91,7 @@ class RestaurantInfoSectionWidget extends StatelessWidget {
                   ) : Align(
                     alignment: Alignment.bottomLeft,
                     child: Container(
-                      height: restaurant.announcementActive! ? 200 : 160,
+                      height: restaurant.announcementActive! ? 241 : 211,
                       decoration: BoxDecoration(
                         color: Theme.of(context).cardColor,
                         borderRadius: BorderRadius.circular(Dimensions.radiusDefault),

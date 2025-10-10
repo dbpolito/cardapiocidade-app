@@ -16,6 +16,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 
 class InfoViewWidget extends StatelessWidget {
   final Restaurant restaurant;
@@ -122,11 +123,81 @@ class InfoViewWidget extends StatelessWidget {
               Icons.share, size: 20  - (scrollingRate * 4),
             ),
           ) : const SizedBox(),
+
+          const SizedBox(height: Dimensions.paddingSizeSmall),
+
+          (restaurant.whatsapp != null && restaurant.whatsapp!.isNotEmpty) ? InkWell(
+            onTap: () async {
+              String whatsappUrl = 'https://wa.me/${restaurant.whatsapp}';
+              if (await canLaunchUrlString(whatsappUrl)) {
+                await launchUrlString(whatsappUrl, mode: LaunchMode.externalApplication);
+              } else {
+                showCustomSnackBar('unable_to_launch_whatsapp'.tr);
+              }
+            },
+            child: Image.asset(
+              Images.whatsappIcon,
+              height: 20 - (scrollingRate * 4),
+              width: 20 - (scrollingRate * 4),
+            ),
+          ) : const SizedBox(),
         ]),
         const SizedBox(width: Dimensions.paddingSizeLarge),
 
       ]),
       SizedBox(height: Dimensions.paddingSizeLarge - (scrollingRate * (isDesktop ? 2 : Dimensions.paddingSizeLarge))),
+
+      // Links section
+      (restaurant.links != null && restaurant.links!.isNotEmpty) ? Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Wrap(
+            spacing: Dimensions.paddingSizeSmall,
+            runSpacing: Dimensions.paddingSizeSmall,
+            children: restaurant.links!.map((link) {
+              return InkWell(
+                onTap: () async {
+                  if (await canLaunchUrlString(link.url ?? '')) {
+                    await launchUrlString(link.url ?? '', mode: LaunchMode.externalApplication);
+                  } else {
+                    showCustomSnackBar('unable_to_launch_link'.tr);
+                  }
+                },
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: Dimensions.paddingSizeSmall,
+                    vertical: Dimensions.paddingSizeExtraSmall,
+                  ),
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).primaryColor.withValues(alpha: 0.1),
+                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                    border: Border.all(color: Theme.of(context).primaryColor, width: 0.5),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.link,
+                        size: 14 - (scrollingRate * 2),
+                        color: Theme.of(context).primaryColor,
+                      ),
+                      const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+                      Text(
+                        link.name ?? '',
+                        style: robotoRegular.copyWith(
+                          fontSize: Dimensions.fontSizeSmall - (scrollingRate * 2),
+                          color: Theme.of(context).primaryColor,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            }).toList(),
+          ),
+          SizedBox(height: Dimensions.paddingSizeLarge - (scrollingRate * (isDesktop ? 2 : Dimensions.paddingSizeLarge))),
+        ],
+      ) : const SizedBox(),
 
       Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
         const Expanded(child: SizedBox()),
