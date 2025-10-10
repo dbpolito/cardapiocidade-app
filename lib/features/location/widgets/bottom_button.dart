@@ -43,13 +43,20 @@ class BottomButton extends StatelessWidget {
                     if(response.isSuccess) {
                       Get.find<ProfileController>().setForceFullyUserEmpty();
                       Get.find<LocationController>().saveAddressAndNavigate(address, fromSignUp, route, route != null, ResponsiveHelper.isDesktop(Get.context));
+                    } else {
+                      // Close loader on guest login failure
+                      if(Get.isDialogOpen!) {
+                        Get.back();
+                      }
                     }
                   });
                 } else {
                   Get.find<LocationController>().saveAddressAndNavigate(address, fromSignUp, route, route != null, ResponsiveHelper.isDesktop(Get.context));
                 }
               }else {
-                Get.back();
+                if(Get.isDialogOpen!) {
+                  Get.back();
+                }
                 Get.toNamed(RouteHelper.getPickMapRoute(route ?? RouteHelper.accessLocation, route != null));
                 showCustomSnackBar('service_not_available_in_current_location'.tr);
               }

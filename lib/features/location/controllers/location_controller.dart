@@ -178,11 +178,23 @@ class LocationController extends GetxController implements GetxService {
         address.zoneData!.addAll(response.zoneData);
         autoNavigate(address, fromSignUp, route, canRoute, isDesktop);
       } else {
-        Get.back();
+        // Close any open dialogs (like loading dialog)
+        if(Get.isDialogOpen!) {
+          Get.back();
+        }
         showCustomSnackBar(response.message);
         if(route == 'splash') {
           Get.toNamed(RouteHelper.getPickMapRoute(route, false));
         }
+      }
+    }).catchError((error) {
+      // Ensure loader is closed on error
+      if(Get.isDialogOpen!) {
+        Get.back();
+      }
+      showCustomSnackBar('error_occurred'.tr);
+      if(route == 'splash') {
+        Get.toNamed(RouteHelper.getPickMapRoute(route, false));
       }
     });
   }

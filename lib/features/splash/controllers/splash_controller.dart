@@ -271,7 +271,19 @@ class SplashController extends GetxController implements GetxService {
         await Get.find<LocationController>().getCurrentLocation(false).then((value) {
           if (value.latitude != null) {
             _onPickAddressButtonPressed(Get.find<LocationController>(), page);
+          } else {
+            // Close loader if location couldn't be retrieved
+            if(Get.isDialogOpen!) {
+              Get.back();
+            }
+            Get.toNamed(RouteHelper.getPickMapRoute(page, false));
           }
+        }).catchError((error) {
+          // Close loader on error
+          if(Get.isDialogOpen!) {
+            Get.back();
+          }
+          Get.toNamed(RouteHelper.getPickMapRoute(page, false));
         });
       } else {
         Get.toNamed(RouteHelper.getPickMapRoute(page, false));
@@ -295,6 +307,17 @@ class SplashController extends GetxController implements GetxService {
 
   void _onPickAddressButtonPressed(LocationController locationController, String page) {
     if(locationController.pickPosition.latitude != 0 && locationController.pickAddress!.isNotEmpty) {
+      // Check if the location is within a valid zone
+      if(locationController.buttonDisabled) {
+        // Close loader if still open
+        if(Get.isDialogOpen!) {
+          Get.back();
+        }
+        showCustomSnackBar('service_not_available_in_current_location'.tr);
+        Get.toNamed(RouteHelper.getPickMapRoute(page, false));
+        return;
+      }
+
       AddressModel address = AddressModel(
         latitude: locationController.pickPosition.latitude.toString(),
         longitude: locationController.pickPosition.longitude.toString(),
@@ -302,7 +325,12 @@ class SplashController extends GetxController implements GetxService {
       );
       locationController.saveAddressAndNavigate(address, false, page, false, ResponsiveHelper.isDesktop(Get.context));
     } else {
+      // Close loader if still open
+      if(Get.isDialogOpen!) {
+        Get.back();
+      }
       showCustomSnackBar('pick_an_address'.tr);
+      Get.toNamed(RouteHelper.getPickMapRoute(page, false));
     }
   }
 

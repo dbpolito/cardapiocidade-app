@@ -78,12 +78,21 @@ class _AccessLocationScreenState extends State<AccessLocationScreen> {
           if(response.isSuccess) {
             Get.find<ProfileController>().setForceFullyUserEmpty();
             Get.find<LocationController>().saveAddressAndNavigate(address, false, null, false, ResponsiveHelper.isDesktop(Get.context!));
+          } else {
+            // Close loader on guest login failure
+            if(Get.isDialogOpen!) {
+              Get.back();
+            }
           }
         });
       } else {
         Get.find<LocationController>().saveAddressAndNavigate(address, false, null, false, ResponsiveHelper.isDesktop(Get.context!));
       }
     } else {
+      // Close loader when zone is not available
+      if(Get.isDialogOpen!) {
+        Get.back();
+      }
       showCustomSnackBar('service_not_available_in_current_location'.tr);
     }
   }
