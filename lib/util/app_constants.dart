@@ -8,10 +8,10 @@ class AppConstants {
 
   static const String fontFamily = 'Roboto';
   static const bool payInWevView = false;
-  static const String webHostedUrl = 'https://cardapiocidade-web.dbpolito.dev';
+  static const String webHostedUrl = 'https://cardapiocidade.com.br';
   static const bool useReactWebsite = false;
 
-  static const String baseUrl = 'https://cardapiocidade.dbpolito.dev';
+  static const String baseUrl = 'https://painel.cardapiocidade.com.br';
   static const String categoryUri = '/api/v1/categories';
   static const String bannerUri = '/api/v1/banners';
   static const String restaurantProductUri = '/api/v1/products/latest';
