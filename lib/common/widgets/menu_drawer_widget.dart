@@ -31,9 +31,9 @@ class MenuDrawerWidgetState extends State<MenuDrawerWidget> with SingleTickerPro
     Menu(icon: Images.location, title: 'my_address'.tr, onTap: () {
       Get.offNamed(RouteHelper.getAddressRoute());
     }),
-    Menu(icon: Images.language, title: 'language'.tr, onTap: () {
-      Get.offNamed(RouteHelper.getLanguageRoute('menu'));
-    }),
+    // Menu(icon: Images.language, title: 'language'.tr, onTap: () {
+    //   Get.offNamed(RouteHelper.getLanguageRoute('menu'));
+    // }),
     Menu(icon: Images.coupon, title: 'coupon'.tr, onTap: () {
       Get.offNamed(RouteHelper.getCouponRoute(fromCheckout: false));
     }),

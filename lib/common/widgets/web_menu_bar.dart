@@ -25,7 +25,7 @@ class WebMenuBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
-    bool isSelectLanguage = false;
+    // bool isSelectLanguage = false; // Language picker hidden
 
     return  Column(
       children: [
@@ -129,47 +129,48 @@ class WebMenuBar extends StatelessWidget implements PreferredSizeWidget {
                   }
 
                   return Row(children: [
-                    SizedBox(
-                      width: 120,
-                      child: CustomDropdown<int>(
-                        onChange: (int? value, int index) {
-                          localizationController.setLanguage(Locale(
-                            AppConstants.languages[index].languageCode!,
-                            AppConstants.languages[index].countryCode,
-                          ));
-                          localizationController.setSelectLanguageIndex(index);
-                          isSelectLanguage = true;
-                        },
-                        dropdownButtonStyle: DropdownButtonStyle(
-                          height: 50,
-                          padding: const EdgeInsets.symmetric(
-                            vertical: Dimensions.paddingSizeExtraSmall,
-                            horizontal: Dimensions.paddingSizeExtraSmall,
-                          ),
-                          primaryColor: Theme.of(context).textTheme.bodyLarge!.color,
+                    // Language picker hidden
+                    // SizedBox(
+                    //   width: 120,
+                    //   child: CustomDropdown<int>(
+                    //     onChange: (int? value, int index) {
+                    //       localizationController.setLanguage(Locale(
+                    //         AppConstants.languages[index].languageCode!,
+                    //         AppConstants.languages[index].countryCode,
+                    //       ));
+                    //       localizationController.setSelectLanguageIndex(index);
+                    //       isSelectLanguage = true;
+                    //     },
+                    //     dropdownButtonStyle: DropdownButtonStyle(
+                    //       height: 50,
+                    //       padding: const EdgeInsets.symmetric(
+                    //         vertical: Dimensions.paddingSizeExtraSmall,
+                    //         horizontal: Dimensions.paddingSizeExtraSmall,
+                    //       ),
+                    //       primaryColor: Theme.of(context).textTheme.bodyLarge!.color,
 
-                        ),
-                        dropdownStyle: DropdownStyle(
-                          elevation: 10,
-                          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                          padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                        ),
-                        items: languageList,
-                        child: Row(
-                          children: [
-                            SizedBox(height: 15, width: 15, child: Image.asset(isSelectLanguage ? AppConstants.languages[localizationController.selectedLanguageIndex].imageUrl! : AppConstants.languages[localizationController.selectedLanguageIndex].imageUrl!)),
+                    //     ),
+                    //     dropdownStyle: DropdownStyle(
+                    //       elevation: 10,
+                    //       borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                    //       padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                    //     ),
+                    //     items: languageList,
+                    //     child: Row(
+                    //       children: [
+                    //         SizedBox(height: 15, width: 15, child: Image.asset(isSelectLanguage ? AppConstants.languages[localizationController.selectedLanguageIndex].imageUrl! : AppConstants.languages[localizationController.selectedLanguageIndex].imageUrl!)),
 
-                            Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                              child: Text(
-                                isSelectLanguage ? AppConstants.languages[localizationController.selectedLanguageIndex].languageName! : AppConstants.languages[localizationController.selectedLanguageIndex].languageName!,
-                                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
+                    //         Padding(
+                    //           padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                    //           child: Text(
+                    //             isSelectLanguage ? AppConstants.languages[localizationController.selectedLanguageIndex].languageName! : AppConstants.languages[localizationController.selectedLanguageIndex].languageName!,
+                    //             style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall),
+                    //           ),
+                    //         ),
+                    //       ],
+                    //     ),
+                    //   ),
+                    // ),
 
                     Get.find<SplashController>().configModel!.toggleRestaurantRegistration! || Get.find<SplashController>().configModel!.toggleDmRegistration! ? ConstrainedBox (
                       constraints: const BoxConstraints(minWidth: 100, maxWidth: 170),
@@ -253,14 +254,15 @@ class WebMenuBar extends StatelessWidget implements PreferredSizeWidget {
 
             Row(
               children: [
-                MenuButton(title: 'home'.tr, onTap: () {
-                  if(AddressHelper.getAddressFromSharedPref() != null) {
-                    Get.toNamed(RouteHelper.getInitialRoute());
-                  } else {
-                    showCustomSnackBar('please_select_address_first'.tr,);
-                  }
-                }),
-                const SizedBox(width: 20),
+                // Home button hidden
+                // MenuButton(title: 'home'.tr, onTap: () {
+                //   if(AddressHelper.getAddressFromSharedPref() != null) {
+                //     Get.toNamed(RouteHelper.getInitialRoute());
+                //   } else {
+                //     showCustomSnackBar('please_select_address_first'.tr,);
+                //   }
+                // }),
+                // const SizedBox(width: 20),
 
                 MenuButton(title: 'categories'.tr, onTap: () {
                   if(AddressHelper.getAddressFromSharedPref() != null) {

@@ -1,7 +1,7 @@
 import 'package:stackfood_multivendor/features/auth/controllers/auth_controller.dart';
 import 'package:stackfood_multivendor/features/cart/controllers/cart_controller.dart';
-import 'package:stackfood_multivendor/features/language/controllers/localization_controller.dart';
-import 'package:stackfood_multivendor/features/language/widgets/language_bottom_sheet_widget.dart';
+// import 'package:stackfood_multivendor/features/language/controllers/localization_controller.dart';
+// import 'package:stackfood_multivendor/features/language/widgets/language_bottom_sheet_widget.dart';
 import 'package:stackfood_multivendor/features/menu/widgets/portion_widget.dart';
 import 'package:stackfood_multivendor/features/profile/controllers/profile_controller.dart';
 import 'package:stackfood_multivendor/features/profile/widgets/profile_button_widget.dart';
@@ -141,7 +141,7 @@ class _MenuScreenState extends State<MenuScreen> {
                       child: Column(children: [
                         PortionWidget(icon: Images.profileIcon, title: 'profile'.tr, route: RouteHelper.getProfileRoute()),
                         PortionWidget(icon: Images.addressIcon, title: 'my_address'.tr, route: RouteHelper.getAddressRoute()),
-                        PortionWidget(icon: Images.languageIcon, title: 'language'.tr, onTap: ()=> _manageLanguageFunctionality(), route: ''),
+                        // PortionWidget(icon: Images.languageIcon, title: 'language'.tr, onTap: ()=> _manageLanguageFunctionality(), route: ''),
 
                         ProfileButtonWidget(icon: Icons.tonality_outlined, title: 'dark_mode'.tr, isButtonActive: Get.isDarkMode, isThemeSwitchButton: true,
                           onTap: () {
@@ -310,22 +310,23 @@ class _MenuScreenState extends State<MenuScreen> {
     );
   }
 
-  void _manageLanguageFunctionality() {
-    Get.find<LocalizationController>().saveCacheLanguage(null);
-    Get.find<LocalizationController>().searchSelectedLanguage();
+  // Language picker functionality - commented out
+  // void _manageLanguageFunctionality() {
+  //   Get.find<LocalizationController>().saveCacheLanguage(null);
+  //   Get.find<LocalizationController>().searchSelectedLanguage();
 
-    showModalBottomSheet(
-      isScrollControlled: true, useRootNavigator: true, context: Get.context!,
-      backgroundColor: Colors.white,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusExtraLarge), topRight: Radius.circular(Dimensions.radiusExtraLarge)),
-      ),
-      builder: (context) {
-        return ConstrainedBox(
-          constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.8),
-          child: const LanguageBottomSheetWidget(),
-        );
-      },
-    ).then((value) => Get.find<LocalizationController>().setLanguage(Get.find<LocalizationController>().getCacheLocaleFromSharedPref()));
-  }
+  //   showModalBottomSheet(
+  //     isScrollControlled: true, useRootNavigator: true, context: Get.context!,
+  //     backgroundColor: Colors.white,
+  //     shape: const RoundedRectangleBorder(
+  //       borderRadius: BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusExtraLarge), topRight: Radius.circular(Dimensions.radiusExtraLarge)),
+  //     ),
+  //     builder: (context) {
+  //       return ConstrainedBox(
+  //         constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.8),
+  //         child: const LanguageBottomSheetWidget(),
+  //       );
+  //     },
+  //   ).then((value) => Get.find<LocalizationController>().setLanguage(Get.find<LocalizationController>().getCacheLocaleFromSharedPref()));
+  // }
 }
